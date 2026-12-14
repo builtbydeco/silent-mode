@@ -1,0 +1,9 @@
+// Build settings shared by everyone. To sign with your own Apple developer
+// certificate or use your own bundle identifier, copy Local.example.xcconfig
+// to Local.xcconfig (ignored by git) and edit it.
+BUNDLE_ID = local.silentmode
+DEVELOPMENT_TEAM =
+CODE_SIGN_IDENTITY = -
+CODE_SIGN_STYLE = Manual
+
+#include? "Local.xcconfig"

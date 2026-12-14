@@ -1,0 +1,8 @@
+build/
+*.xcodeproj/xcuserdata/
+.DS_Store
+Config/Local.xcconfig
+SilentMode.xcodeproj/
+App/Info.plist
+Control/Info.plist
+Control/SilentControl.entitlements
