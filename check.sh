@@ -8,6 +8,8 @@ out=$(xcodebuild -project SilentMode.xcodeproj -scheme SilentMode -configuration
 echo "$out" | grep -E "error:|Executed|\*\* TEST" | sort -u
 if echo "$out" | grep -q "TEST SUCCEEDED" && \
    [ -d "build/Build/Products/Release/Silent Mode.app/Contents/PlugIns/SilentControl.appex" ]; then
+  # Keep the build copy from showing up as a second installed "Silent Mode".
+  /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -u "$PWD/build/Build/Products/Release/Silent Mode.app" 2>/dev/null || true
   echo "PASS: app at build/Build/Products/Release/Silent Mode.app"
 else
   echo "FAIL"; exit 1

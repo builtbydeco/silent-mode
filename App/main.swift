@@ -2,7 +2,7 @@ import AppKit
 import SwiftUI
 import WidgetKit
 
-// The app has two jobs. Opened by the Control Centre control (a
+// The app has two jobs. Opened by the Control Center control (a
 // silentmode:// link) it switches silent mode with no window and then quits.
 // Opened by hand it shows one small window with the same switch.
 
@@ -14,6 +14,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private let hud = NotchHUD()
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        Trust.registerIfNeeded()
         // A link from the control arrives just after launch. Give it a
         // moment; only a launch with no link (opened by hand) gets a window.
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { [self] in

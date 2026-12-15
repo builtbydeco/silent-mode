@@ -55,3 +55,21 @@ final class SilentModeTests: XCTestCase {
         XCTAssertEqual(fake.level, 0.7)
     }
 }
+
+/// Only an installed copy may register itself as the control's app.
+final class TrustTests: XCTestCase {
+    func testOnlyAnInstalledCopyRegisters() {
+        XCTAssertTrue(Trust.shouldRegister(bundlePath: "/Applications/Silent Mode.app"))
+        XCTAssertTrue(Trust.shouldRegister(bundlePath: "/Users/sam/Applications/Silent Mode.app", home: "/Users/sam"))
+        XCTAssertFalse(Trust.shouldRegister(bundlePath: "/Volumes/Silent Mode/Silent Mode.app"))
+        XCTAssertFalse(Trust.shouldRegister(bundlePath: "/Users/sam/Downloads/Silent Mode.app", home: "/Users/sam"))
+        XCTAssertFalse(Trust.shouldRegister(bundlePath: "/private/var/folders/x/AppTranslocation/1/d/Silent Mode.app"))
+    }
+
+    func testAMovedOrUpdatedCopyRegistersAgain() {
+        let first = Trust.stamp(bundlePath: "/Applications/Silent Mode.app", version: "1")
+        XCTAssertEqual(first, Trust.stamp(bundlePath: "/Applications/Silent Mode.app", version: "1"))
+        XCTAssertNotEqual(first, Trust.stamp(bundlePath: "/Applications/Silent Mode.app", version: "2"))
+        XCTAssertNotEqual(first, Trust.stamp(bundlePath: "/Users/sam/Applications/Silent Mode.app", version: "1"))
+    }
+}

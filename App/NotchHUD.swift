@@ -1,7 +1,7 @@
 import AppKit
 import SwiftUI
 
-// The notch pill shown when the Control Centre control is clicked. Sizes and
+// The notch pill shown when the Control Center control is clicked. Sizes and
 // timing were measured from a recording of Alcove's volume pill:
 // 368 pt wide at notch height, opens in about a quarter second with its
 // contents blurring in, holds about 1.5 s. It is a separate overlay drawn on

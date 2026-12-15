@@ -22,7 +22,7 @@ extension AlertVolume {
 ///
 /// Reading works anywhere. Writing only sticks from a program that is NOT
 /// sandboxed: inside the sandbox the call reports success and changes
-/// nothing (observed on macOS 27). That is why the Control Centre
+/// nothing (observed on macOS 27). That is why the Control Center
 /// control asks the app to write instead of writing itself.
 struct SystemAlertVolume: AlertVolume {
     private let property: AudioServicesPropertyID = 0x7373_766C // 'ssvl'
