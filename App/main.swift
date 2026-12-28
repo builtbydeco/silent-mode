@@ -15,10 +15,23 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         Trust.registerIfNeeded()
-        // A link from the control arrives just after launch. Give it a
-        // moment; only a launch with no link (opened by hand) gets a window.
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { [self] in
-            if !openedByControl { showWindow() }
+        // Never come back by itself after a restart, even if the window was
+        // open when the Mac shut down.
+        NSApp.disableRelaunchOnLogin()
+        let launch = Launch.current
+        NSLog("Silent Mode launch: %@", launch.rawValue)
+        switch launch {
+        case .atLogin:
+            NSApp.terminate(nil)
+        case .byControl:
+            // The link follows; if it somehow never does, don't linger.
+            openedByControl = true
+            quitSoonIfIdle()
+        case .byHand:
+            // Belt and braces: a link can still arrive just after launch.
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { [self] in
+                if !openedByControl { showWindow() }
+            }
         }
     }
 

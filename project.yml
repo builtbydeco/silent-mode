@@ -70,7 +70,7 @@ targets:
   SilentModeTests:
     type: bundle.unit-test
     platform: macOS
-    sources: [Tests, Shared, App/NotchHUD.swift, App/TopSpace.swift, App/Trust.swift]
+    sources: [Tests, Shared, App/NotchHUD.swift, App/TopSpace.swift, App/Trust.swift, App/Launch.swift]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: $(BUNDLE_ID).tests
